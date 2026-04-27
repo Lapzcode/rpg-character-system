@@ -1,0 +1,17 @@
+# DADOS
+/data/
+/instance/
+*.db
+
+# PYTHON
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# AMBIENTE VIRTUAL
+venv/
+.env/
+
+# OUTROS
+/.VSCodeCounter/

@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="utf-8">
+    <title>Ficha RPG</title>
+
+    <!-- LIGANDO AO CSS -->
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+
+    <!-- LIGANDO AO JS -->
+    <script id="dados-backend" type="application/json">{{ dados | tojson | safe }}</script>
+
+    <script src="{{ url_for('static', filename='js/script.js')}}" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ELEMENTOS PRINCIPAIS -->
+    <div class="container">
+
+        <h1>Ficha do Personagem</h1>
+
+        <!-- Seleção de formas-->
+         <div class="bloco">
+
+            <label for="formas">Forma:</label>
+            <select id="formas" class="menu-selecao">
+                {% for forma in dados.formas %}
+                    <option
+                        value="{{ forma.id }}"
+                        data-vida="{{ forma.vidaMax }}"
+                        {% if forma.forma_ativa == 1 %}selected{% endif %}
+                    >
+                        {{ forma.nome_forma }}
+                    </option>
+                {% endfor %}
+            </select>
+
+        </div>
+
+        <!-- PAINEL DE VIDA -->
+        <div class="bloco">
+
+            <p class="vida-titulo">VIDA</p>
+
+            <!-- Barra de Vida -->
+            <div class="barra-vida">
+
+                <div class="vida" id="vida-barra"></div>
+                <span class="vida-texto">
+                    <span id="vida-atual">0</span> /
+                    <span id="vida-max">0</span>
+                </span>
+
+            </div>
+
+        </div>
+
+    
+
+        <!-- BOTÕES -->
+        <div class="botoes">
+
+            <button id="dano">-</button>
+            <button id="cura">+</button>
+            <button id="resetar-vida" class="botao-reset">Curar Vida</button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

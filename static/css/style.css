@@ -1,0 +1,228 @@
+:root {
+
+    /* CORES BASE */
+
+    --preto: #121212;
+    --branco: #e0e0e0;
+    --cinza: #2a2a2a;
+    --cinza-escuro: #1e1e1e;
+    --cinza-medio: #3a3a3a;
+    --cinza-claro: #4a4a4a;
+    --cinza-muito-claro: #5a5a5a;
+
+    --verde: #4caf50;
+    --amarelo: #ffb300;
+    --vermelho: #e53935;
+
+    /* CORES PARTIÇÕES */
+
+    --bg: var(--preto);
+    --painel: var(--cinza-escuro);
+    --texto: var(--branco);
+
+    --bg-selecao: var(--cinza);
+    --borda-selecao: var(--cinza-claro);
+    --destaque-selecao: var(--branco);
+    
+    --fundo-barra: var(--preto);
+    --borda-barra: var(--cinza);
+    --vida-baixa: var(--vermelho);
+    --vida-media: var(--amarelo);
+    --vida-alta: var(--verde);
+
+    --botao-variacao: var(--cinza-claro);
+
+    /* TAMANHOS */
+
+    --borda-radius: 8px;
+    --espaco: 12px;
+
+    /* ANIMAÇÃO */
+
+    --transicao: 0.25s ease;
+    --transicao-vida: 0.5s ease-out;
+
+}
+
+/* -------------------------------------------- */
+
+/* RESET */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+/* -------------------------------------------- */
+
+/* LAYOUT */
+
+body {
+
+    background-color: var(--bg);
+    color: var(--texto);
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+
+}
+
+/* Caixa Principal */
+
+.container {
+
+    background-color: var(--painel);
+
+    padding: 20px;
+    border-radius: var(--borda-radius);
+
+    width: 320px;
+
+}
+
+/* Caixas Secundárias */
+
+.bloco {
+
+    margin-bottom: 10px;
+
+}
+
+/* Caixa de Seleção */
+
+.menu-selecao {
+
+    background-color: var(--bg-selecao);
+    color: var(--texto);
+
+    border: 1px solid var(--borda-selecao);
+    border-radius: 5px;
+
+    padding: 4px 10px;
+    font-size: 14px;
+
+    outline: none;
+    cursor: pointer;
+
+    appearance: none;
+
+    text-align: center;
+
+}
+
+.menu-selecao:focus {
+
+    border-color: var(--destaque-selecao);
+
+}
+
+/* -------------------------------------------- */
+
+/* TEXTO */
+
+h1 {
+
+    text-align: center;
+    margin-bottom: var(--espaco);
+
+}
+
+.vida-titulo {
+
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 2px;
+    font-weight: bolder;
+
+}
+
+.vida-texto {
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 500;
+
+}
+
+/* -------------------------------------------- */
+
+/* BARRA DE VIDA */
+
+.barra-vida {
+
+    position: relative;
+    width: 100%;
+    height: 24px;
+
+    background-color: var(--fundo-barra);
+
+    border: 1px solid var(--borda-barra);
+    border-radius: var(--borda-radius);
+    overflow: hidden;
+
+    margin-bottom: var(--espaco);
+
+}
+
+.vida {
+
+    height: 100%;
+    width: 100%;
+
+    background-color: var(--vida-alta);
+
+    transition: width var(--transicao-vida);
+
+}
+
+/* -------------------------------------------- */
+
+/* BOTÕES */
+
+.botoes {
+
+    display: flex;
+    gap: 8px;
+    margin-top: var(--espaco);
+
+}
+
+button {
+
+    flex: 1;
+
+    padding: 8px;
+
+    background-color: var(--cinza-medio);
+    color: var(--texto);
+
+    border: none;
+    border-radius: var(--borda-radius);
+
+    cursor: pointer;
+
+    transition: background-color var(--transição);
+
+}
+
+.botao-reset {
+
+    flex: 0.5;
+
+}
+
+button:hover {
+
+    background-color: var(--botao-variacao);
+
+}
